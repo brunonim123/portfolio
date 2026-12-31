@@ -42,7 +42,7 @@ async function loadArchiveData(){
   const response=await fetch(new URL("../../data/portfolio.json",import.meta.url));
   if(!response.ok)throw new Error("Archive data request failed: "+response.status);
   const data=await response.json();
-  records=(data.records||[]).map(r=>({...r,dept:r.department||r.dept,date:/^\\d{4}-\\d{2}-\\d{2}$/.test(r.date)?new Date(r.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():r.date}));
+  records=(data.records||[]).map(r=>({...r,dept:r.department||r.dept,date:/^\d{4}-\d{2}-\d{2}$/.test(r.date)?new Date(r.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():r.date}));
   renderArchive();renderNewsFeed();
  }catch(error){console.error("Could not load portfolio archive data.",error);$("#archive-list").innerHTML="<p class='archive-disclaimer'>The archive data could not be loaded. Please try again later.</p>";}
 }
