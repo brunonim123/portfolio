@@ -37,10 +37,15 @@ function selectDepartment(id){
  if(detail){detail.style.setProperty('--dept',d.color);detail.style.setProperty('--dept-bg',d.bg);detail.style.setProperty('--dept-font',d.font);detail.innerHTML='<div class="department-detail-head"><div><span class="detail-kicker">'+d.n+' / DIVISION PROFILE</span><h3>'+escapeHtml(d.name)+'</h3></div><span class="detail-room">'+escapeHtml(d.studio.toUpperCase())+'</span></div><p class="detail-mission">'+escapeHtml(d.mission)+'</p><div class="detail-focus"><span class="detail-kicker">CORE AREAS</span><ul>'+d.focus.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><div class="detail-foot"><span>DESIGN SYSTEM / '+d.short+'</span><span>THEME '+d.color.toUpperCase()+'</span></div>';}
  document.querySelectorAll('.facility-dept').forEach(el=>el.classList.toggle('active',el.dataset.dept===id));
  const label=$("#scene-coordinates");if(label)label.textContent=d.n+' / '+d.room.toUpperCase();
+ tourIndex=departments.findIndex(x=>x.id===id);const indicator=$("#tour-indicator");if(indicator)indicator.textContent=d.n+" / 08 · "+d.short;
  if(window.facilitySelect)window.facilitySelect(id);
 }
 function renderNewsFeed(){const feed=$("#news-feed");if(!feed)return;const news=records.filter(r=>r.type==="news").slice().reverse();feed.innerHTML=news.map(r=>"<article class=\"news-item\"><span>"+r.date+" / "+r.dept.toUpperCase()+"</span><h4>"+escapeHtml(r.title)+"</h4><p>"+escapeHtml(r.description)+"</p></article>").join("");}
 renderDepartments();selectDepartment(activeDept);
+let tourIndex=0;
+function stepTour(direction){tourIndex=(tourIndex+direction+departments.length)%departments.length;selectDepartment(departments[tourIndex].id);}
+$("#tour-previous").addEventListener("click",()=>stepTour(-1));
+$("#tour-next").addEventListener("click",()=>stepTour(1));
 async function loadArchiveData(){
  try{
   const response=await fetch(new URL("../../data/portfolio.json",import.meta.url));
