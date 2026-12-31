@@ -25,8 +25,8 @@ function renderDepartments(){
  document.querySelectorAll("[data-dept]").forEach(el=>el.addEventListener("click",()=>selectDepartment(el.dataset.dept)));
 }
 function renderArchive(){
- const q=$("#archive-search").value.trim().toLowerCase(),type=$("#type-filter").value,status=$("#status-filter").value;
- const filtered=records.filter(r=>(type==="all"||r.type===type)&&(status==="all"||r.status===status)&&[r.title,r.description,r.dept,r.status,r.type].join(" ").toLowerCase().includes(q));
+ const q=$("#archive-search").value.trim().toLowerCase(),type=$("#type-filter").value,status=$("#status-filter").value,dept=$("#department-filter").value;
+ const filtered=records.filter(r=>(type==="all"||r.type===type)&&(status==="all"||r.status===status)&&(dept==="all"||r.dept===dept)&&[r.title,r.description,r.dept,r.status,r.type].join(" ").toLowerCase().includes(q));
  $("#result-count").textContent=String(filtered.length).padStart(2,"0")+" RECORD"+(filtered.length===1?"":"S");
  $("#archive-list").innerHTML=filtered.map(r=>`<article class="archive-item"><span class="archive-date">${r.date}</span><div><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p></div><span class="archive-status">${r.status.toUpperCase()}</span><span class="archive-arrow">↗</span></article>`).join("");
  $("#empty-state").hidden=filtered.length!==0;
@@ -44,11 +44,15 @@ function selectDepartment(id){
 }
 function renderNewsFeed(){const feed=$("#news-feed");if(!feed)return;const news=records.filter(r=>r.type==="news").slice().reverse();feed.innerHTML=news.map(r=>"<article class=\"news-item\"><span>"+r.date+" / "+r.dept.toUpperCase()+"</span><h4>"+escapeHtml(r.title)+"</h4><p>"+escapeHtml(r.description)+"</p></article>").join("");}
 renderDepartments();renderArchive();renderNewsFeed();selectDepartment(activeDept);
-$("#archive-search").addEventListener("input",renderArchive);$("#type-filter").addEventListener("change",renderArchive);$("#status-filter").addEventListener("change",renderArchive);
-$("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("light");$("#theme-toggle").textContent=document.body.classList.contains("light")?"☼":"◐";});
+$("#archive-search").addEventListener("input",renderArchive);$("#type-filter").addEventListener("change",renderArchive);$("#status-filter").addEventListener("change",renderArchive);$("#department-filter").addEventListener("change",renderArchive);
+try{if(localStorage.getItem("portfolio-theme")==="light")document.body.classList.add("light");}catch(e){}
+$("#theme-toggle").textContent=document.body.classList.contains("light")?"☼":"◐";
+$("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");$("#theme-toggle").textContent=light?"☼":"◐";try{localStorage.setItem("portfolio-theme",light?"light":"dark");}catch(e){}});
 $("#menu-toggle").addEventListener("click",()=>{const nav=$("#mobile-nav"),open=$("#menu-toggle").getAttribute("aria-expanded")==="true";$("#menu-toggle").setAttribute("aria-expanded",String(!open));nav.hidden=open;});
 $("#mobile-nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("#mobile-nav").hidden=true;$("#menu-toggle").setAttribute("aria-expanded","false");}));
 $("#year").textContent=new Date().getFullYear();
+let scrollTick=false;window.addEventListener("scroll",()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const ratio=max>0?window.scrollY/max:0;$("#scroll-progress").style.transform="scaleX("+ratio+")";scrollTick=false;});},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#archive-search").focus();}if(e.key==="Escape"&&document.activeElement===$("#archive-search")){$("#archive-search").value="";renderArchive();$("#archive-search").blur();}});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll(".section-heading,.principle-grid article,.contact-panel").forEach(el=>{el.classList.add("reveal");observer.observe(el);});
 
