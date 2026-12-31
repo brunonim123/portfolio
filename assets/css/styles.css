@@ -54,3 +54,20 @@
 .workspace-content small{display:block;font:8px/1.6 var(--mono);color:var(--muted)}
 .workspace-item summary:focus-visible{outline:2px solid var(--dept);outline-offset:3px}
 @media(max-width:700px){.workspace-grid{grid-template-columns:1fr}.workspace-item summary{min-height:52px}}
+
+/* v1.10.0 — full-bleed viewport facility and corrected model ground alignment */
+.facility-shell{width:100vw;max-width:none;margin-left:calc(50% - 50vw);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d151b}
+.facility-toolbar{min-height:58px;padding:14px clamp(20px,5vw,76px);gap:18px}
+.facility-stage{height:100svh;min-height:620px;max-height:none;overflow:hidden}
+#facility-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.facility-departments{padding:0 clamp(12px,3vw,48px)}
+.facility-note{max-width:1200px;margin:16px auto 0;padding:0 clamp(20px,5vw,76px)}
+@media(max-width:700px){
+ .facility-toolbar{padding:12px 16px;display:block}
+ .facility-controls{margin-top:10px;justify-content:flex-start;gap:7px}
+ .facility-controls button{padding:8px 9px}
+ .facility-stage{height:100svh;min-height:540px}
+ .facility-overlay{left:12px;right:12px;font-size:7px}
+ .facility-overlay span:last-child{display:none}
+ .facility-departments{padding:0}
+}
