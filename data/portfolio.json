@@ -164,6 +164,15 @@
       "status": "active",
       "department": "software",
       "evidence": "Portfolio v1.10.0; assets/js/app.js and assets/css/styles.css"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "3D department selection now opens an in-scene profile",
+      "description": "Replaced the single rectangular facility slab with a shaped campus footprint and added a live department information panel inside the 3D view. Selecting a building updates its mission and focus areas immediately, while the full department profile remains available below.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "Portfolio v1.11.0; assets/js/app.js, assets/css/styles.css and index.html"
     }
   ],
   "projects": [
