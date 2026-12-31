@@ -1,0 +1,1 @@
+The portfolio is published from the main branch through the GitHub Actions Pages workflow. The first public release establishes the static site foundation; further features will be added incrementally and verified before release.
