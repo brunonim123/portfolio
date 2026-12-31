@@ -28,7 +28,7 @@ Published address: https://brunonim123.github.io/portfolio/
 
 ## Content integrity
 
-Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add new archive records to the data source in `assets/js/app.js` until a dedicated content workflow is introduced. Record real progress, failed experiments, pauses and discontinued work with accurate dates and evidence. The archive can be filtered by type, status and department. Do not publish private information, credentials, API keys or personal contact details.
+Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add or edit archive records in `data/portfolio.json`; the site loads this structured data at runtime. Commit the change to `main` to publish it through GitHub Pages. Record real progress, failed experiments, pauses and discontinued work with accurate dates and evidence. The archive can be filtered by type, status and department. Do not publish private information, credentials, API keys or personal contact details.
 
 ## Technical notes
 
