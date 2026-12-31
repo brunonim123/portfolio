@@ -101,6 +101,15 @@
       "status": "prototype",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.5.0; assets/js/app.js, assets/css/styles.css and index.html"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Department navigation made keyboard accessible",
+      "description": "Converted department cards into semantic buttons, added visible keyboard focus and selected states, and synchronised the selected department across the facility list and department grid.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.5.1; assets/js/app.js and assets/css/styles.css"
     }
   ]
 }
