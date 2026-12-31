@@ -37,3 +37,5 @@ Each department has a distinct accent colour, font treatment, environment palett
 
 ### Department workspaces
 Each department profile includes expandable exploration panels based on its published focus areas. These are navigation and documentation placeholders, not claims that interactive engineering demonstrations are already complete. Add a project record and evidence before presenting a demonstration as operational.
+
+Release note: v1.9.0 adds expandable, department-themed workspace exploration panels. The panels are intentionally labelled as documentation placeholders until real demonstrations and evidence are published.
