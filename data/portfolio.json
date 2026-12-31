@@ -146,6 +146,15 @@
       "status": "prototype",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.8.0; assets/js/app.js"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Department workspaces gain expandable exploration panels",
+      "description": "Expanded each department profile into four keyboard-accessible exploration panels, using its documented focus areas and mission. Panels clearly distinguish future documentation from completed demonstrations.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.9.0; assets/js/app.js and assets/css/styles.css"
     }
   ],
   "projects": [
