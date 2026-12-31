@@ -21,15 +21,15 @@ Published address: https://brunonim123.github.io/portfolio/
 - `index.html` — homepage and portfolio sections
 - `assets/css/styles.css` — shared visual foundation and responsive styles
 - `assets/js/app.js` — department design systems, newsroom feed, searchable archive and interactive 3D facility
-- `data/` — future structured portfolio content and publishing data
+- `data/portfolio.json` — structured archive records and verified project directory
 - Journal and credentials sections — development notes, learning records and verified certificate placeholders
 - `assets/images/` — favicon and social preview artwork
 - `404.html` — custom not-found page
 
 ## Content integrity
 
-Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add or edit archive records in `data/portfolio.json`; the site loads this structured data at runtime. Commit the change to `main` to publish it through GitHub Pages. Record real progress, failed experiments, pauses and discontinued work with accurate dates and evidence. The archive can be filtered by type, status and department. Do not publish private information, credentials, API keys or personal contact details.
+Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add or edit archive records in `data/portfolio.json`; the site loads this structured data at runtime. Commit the change to `main` to publish it through GitHub Pages. Record real progress, failed experiments, pauses and discontinued work with accurate dates and evidence. The archive can be filtered by type, status and department. The project directory can be filtered by engineering department, and each project includes a scope-and-limitations panel. Do not publish private information, credentials, API keys or personal contact details.
 
 ## Technical notes
 
-Each department has a distinct accent colour, font treatment, environment palette and profile. The newsroom and archive share the same record source. The facility uses Three.js from jsDelivr. If the external module is unavailable or WebGL cannot start, the page presents a static fallback and all departments remain accessible through the HTML controls. GitHub Pages is static hosting; server-side accounts, private admin tools, databases, transactional email and secure form processing require a separate backend.
+Each department has a distinct accent colour, font treatment, environment palette and profile. The newsroom and archive share the same record source. The project directory is also driven by this file and links to the source repositories, documented capabilities and known limitations. The facility uses Three.js from jsDelivr. If the external module is unavailable or WebGL cannot start, the page presents a static fallback and all departments remain accessible through the HTML controls. GitHub Pages is static hosting; server-side accounts, private admin tools, databases, transactional email and secure form processing require a separate backend.
