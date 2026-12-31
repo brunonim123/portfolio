@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-31",
+  "editorial_policy": "Publish only real, dated and supportable work. Include unsuccessful experiments, paused and discontinued projects when documented. Never invent qualifications, results or milestones.",
+  "records": [
+    {
+      "date": "2026-12-31",
+      "type": "milestone",
+      "title": "Portfolio repository foundation",
+      "description": "Created the initial GitHub Pages website structure, responsive styling, navigation and deployment workflow.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub repository commits"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "research",
+      "title": "Eight-department facility concept",
+      "description": "Defined eight engineering divisions and their separate colour, typography and environment directions.",
+      "status": "research",
+      "department": "research",
+      "evidence": "Portfolio department data and design implementation"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "milestone",
+      "title": "Interactive 3D facility prototype",
+      "description": "Added a procedural Three.js facility model with department selection, orbit controls and a fallback view.",
+      "status": "prototype",
+      "department": "robotics",
+      "evidence": "assets/js/app.js"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Portfolio foundation release",
+      "description": "The first public-facing foundation of the multidisciplinary engineering portfolio was committed to GitHub.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub repository history"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Journal and credentials areas added",
+      "description": "Added dedicated areas for development notes, learning records, skills and verified certificates. No certificates are claimed yet.",
+      "status": "active",
+      "department": "research",
+      "evidence": "index.html"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "learning",
+      "title": "Documenting the development process",
+      "description": "The archive is being structured to record research, decisions, unsuccessful experiments, pauses and discontinued work alongside progress.",
+      "status": "research",
+      "department": "operations",
+      "evidence": "Portfolio archive implementation"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Department profiles and individual themes",
+      "description": "Added dedicated department profiles with their own accent colours, typography, environments, missions and focus areas.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "assets/js/app.js and assets/css/styles.css"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "milestone",
+      "title": "Searchable archive filters expanded",
+      "description": "Added filtering by record type, development status and engineering department, plus a keyboard shortcut to search.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "assets/js/app.js"
+    }
+  ]
+}
