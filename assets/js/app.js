@@ -127,7 +127,7 @@ async function initFacility(){
   $("#reset-view").addEventListener("click",()=>{cameraGoal.set(12,11,17);targetGoal.set(0,1.2,0);});
   const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(canvas);
   let raf=0;const clock=new THREE.Clock();
-  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();centralCore.rotation.y=t*.22;ring.rotation.z=t*.08;deptMeshes.forEach((m,i)=>{m.beacon.position.y=2.85+Math.sin(t*1.3+i)*.08;});if(!reduceMotion){camera.position.lerp(cameraGoal,.045);controls.target.lerp(targetGoal,.045);controls.update();}renderer.render(scene,camera);}
+  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();centralCore.rotation.y=t*.22;ring.rotation.z=t*.08;deptMeshes.forEach((m,i)=>{m.beacon.position.y=2.85+Math.sin(t*1.3+i)*.08;});if(!reduceMotion){camera.position.lerp(cameraGoal,.045);controls.target.lerp(targetGoal,.045);controls.update();}else{camera.position.copy(cameraGoal);controls.target.copy(targetGoal);controls.update();}renderer.render(scene,camera);}
   animate();window.addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
  }catch(error){console.warn("3D facility unavailable; showing accessible fallback.",error);canvas.hidden=true;fallback.hidden=false;}
 }
