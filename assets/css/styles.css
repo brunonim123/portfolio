@@ -71,3 +71,14 @@
  .facility-overlay span:last-child{display:none}
  .facility-departments{padding:0}
 }
+
+/* v1.11.0 — shaped campus and in-scene department information */
+.facility-info{position:absolute;z-index:3;left:clamp(16px,3vw,42px);top:50%;transform:translateY(-50%);width:min(360px,34%);max-height:calc(100% - 112px);overflow:auto;padding:22px;border:1px solid color-mix(in srgb,var(--dept,#8fa3ad) 55%,transparent);border-left:3px solid var(--dept,#8fa3ad);background:linear-gradient(145deg,rgba(10,19,26,.94),rgba(18,31,40,.88));backdrop-filter:blur(14px);box-shadow:0 18px 55px rgba(0,0,0,.28);color:#e4e9ec}
+.facility-info-kicker{display:block;font:10px 'DM Mono',monospace;letter-spacing:.16em;color:var(--dept,#8fa3ad);margin-bottom:12px}
+.facility-info h3{font-family:var(--dept-font,'Barlow Condensed',sans-serif);font-size:clamp(20px,2vw,29px);line-height:1.05;margin:0 0 12px}
+.facility-info p{font-size:13px;line-height:1.65;color:#c0cbd1;margin:0 0 15px}
+.facility-info-focus{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 17px}
+.facility-info-focus span{padding:7px 8px;border:1px solid rgba(180,199,209,.16);background:rgba(255,255,255,.035);font-size:10px;line-height:1.35;color:#d5dfe4}
+.facility-info>a{display:inline-block;color:var(--dept,#8fa3ad);font:10px 'DM Mono',monospace;letter-spacing:.08em;text-decoration:none}
+.facility-info>a:hover{text-decoration:underline}
+@media(max-width:760px){.facility-info{left:12px;top:auto;bottom:52px;transform:none;width:min(340px,calc(100% - 24px));max-height:42%;padding:14px}.facility-info h3{font-size:20px}.facility-info p{font-size:11px;margin-bottom:9px}.facility-info-focus{gap:5px;margin-bottom:9px}.facility-info-focus span{font-size:9px;padding:5px}}
