@@ -110,7 +110,13 @@ async function initFacility(){
   departments.forEach((d,i)=>{
    const group=new THREE.Group();group.position.set(...positions[i]);group.userData.dept=d.id;
    const color=new THREE.Color(d.color);
-   const building=new THREE.Mesh(new THREE.BoxGeometry(3.3,2.35,2.7),mat(0x263a46,.65,.38));building.position.y=1.3;group.add(building);
+   const building=new THREE.Mesh(new THREE.BoxGeometry(3.3,2.35,2.7),mat(0x263a46,.65,.38));
+   const architecture={ai:new THREE.CylinderGeometry(1.55,1.72,2.35,8),aerospace:new THREE.BoxGeometry(3.45,1.55,2.85),software:new THREE.BoxGeometry(2.65,2.9,2.35),electronics:new THREE.BoxGeometry(3.5,1.7,2.9),mechanical:new THREE.CylinderGeometry(1.55,1.72,2.35,12),research:new THREE.BoxGeometry(3.35,2.7,2.75),operations:new THREE.BoxGeometry(2.6,3.05,2.35)};
+   if(architecture[d.id]){building.geometry.dispose();building.geometry=architecture[d.id];}
+   building.position.y=1.3;group.add(building);
+   if(d.id==="aerospace"){const arch=new THREE.Mesh(new THREE.TorusGeometry(1.25,.065,8,32,Math.PI),trimMat);arch.position.set(0,2.05,-.15);arch.rotation.y=Math.PI/2;group.add(arch);}
+   if(d.id==="research"){for(let col=0;col<3;col++){const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,2.4,10),trimMat);pillar.position.set(-1.15+col*1.15,1.35,1.42);group.add(pillar);}}
+   if(d.id==="operations"){const mast=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,.7,8),trimMat);mast.position.set(0,3.15,0);group.add(mast);}
    const roof=new THREE.Mesh(new THREE.BoxGeometry(3.42,.12,2.82),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.16,metalness:.65,roughness:.3}));roof.position.y=2.52;group.add(roof);
    const windowMat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.3,metalness:.3,roughness:.2});
    for(let w=0;w<3;w++){const win=new THREE.Mesh(new THREE.BoxGeometry(.72,.62,.045),windowMat);win.position.set(-.9+w*.9,1.35,1.37);group.add(win);}
