@@ -137,6 +137,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.7.1; .github/workflows/pages.yml"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Eight department buildings gain distinct architecture",
+      "description": "Varied the facility wing silhouettes to distinguish the AI, aerospace, software, electronics, mechanical, research and operations spaces, and added a hangar-style arch and research colonnade. Each wing also has its own equipment installation.",
+      "status": "prototype",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.8.0; assets/js/app.js"
     }
   ],
   "projects": [
