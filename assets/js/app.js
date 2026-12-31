@@ -90,8 +90,8 @@ async function initFacility(){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:window.devicePixelRatio<2,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x101c25,18,52);
-  const camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(12,11,17);
-  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=9;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,1.2,0);
+  const camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(24,20,28);camera.far=180;camera.updateProjectionMatrix();
+  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=12;controls.maxDistance=65;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,1.3,0);
   const cameraGoal=camera.position.clone(),targetGoal=controls.target.clone();
   scene.add(new THREE.HemisphereLight(0xbfd6e2,0x17212a,2.1));
   const key=new THREE.DirectionalLight(0xe2f0f5,2.6);key.position.set(8,15,10);scene.add(key);
@@ -101,12 +101,12 @@ async function initFacility(){
   const mat=(color,metal=.5,rough=.45)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
   const baseMat=mat(0x253946,.65,.48),trimMat=mat(0x718d9b,.7,.32),glassMat=new THREE.MeshPhysicalMaterial({color:0x52798b,metalness:.55,roughness:.2,transparent:true,opacity:.72});
   const facility=new THREE.Group();scene.add(facility);
-  const floor=new THREE.Mesh(new THREE.BoxGeometry(17,.35,12),baseMat);floor.position.y=.15;facility.add(floor);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(22,.35,14.5),baseMat);floor.position.y=.15;facility.add(floor);
   const atrium=new THREE.Mesh(new THREE.BoxGeometry(5,4.5,5),glassMat);atrium.position.set(0,2.55,0);facility.add(atrium);
   const atriumFrame=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.12,4.62,5.12));const frame=new THREE.LineSegments(atriumFrame,new THREE.LineBasicMaterial({color:0xa4c3cf,transparent:true,opacity:.8}));frame.position.copy(atrium.position);facility.add(frame);
   const centralCore=new THREE.Mesh(new THREE.CylinderGeometry(.72,.95,2.6,8,1,true),new THREE.MeshStandardMaterial({color:0x6e9aaa,emissive:0x183a49,metalness:.75,roughness:.25,side:THREE.DoubleSide}));centralCore.position.set(0,2.6,0);facility.add(centralCore);
   const deptMeshes=[];
-  const positions=[[-5.3,1.2,-3.6],[-1.8,1.2,-4.4],[5.2,1.2,-3.5],[5.4,1.2,3.5],[1.8,1.2,4.3],[-5.2,1.2,3.5],[-8,1.2,0],[8,1.2,0]];
+  const positions=[[-5.3,0,-3.6],[-1.8,0,-4.4],[5.2,0,-3.5],[5.4,0,3.5],[1.8,0,4.3],[-5.2,0,3.5],[-8,0,0],[8,0,0]];
   departments.forEach((d,i)=>{
    const group=new THREE.Group();group.position.set(...positions[i]);group.userData.dept=d.id;
    const color=new THREE.Color(d.color);
@@ -145,7 +145,7 @@ async function initFacility(){
   window.facilitySelect=id=>{const chosen=deptMeshes.find(m=>m.id===id);deptMeshes.forEach(m=>{const selected=m.id===id;m.roof.material.emissiveIntensity=selected?.7:.16;m.building.scale.y=selected?1.06:1;m.group.position.y=selected?1.35:1.2;});if(chosen){cameraGoal.set(chosen.group.position.x+5.5,chosen.group.position.y+4.2,chosen.group.position.z+6.5);targetGoal.set(chosen.group.position.x,1.3,chosen.group.position.z);}};
   window.facilitySelect(activeDept);
   $("#reset-view").addEventListener("click",()=>{cameraGoal.set(12,11,17);targetGoal.set(0,1.2,0);});
-  const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(canvas);
+  const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(canvas.parentElement);resize();
   let raf=0;const clock=new THREE.Clock();
   function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();centralCore.rotation.y=t*.22;ring.rotation.z=t*.08;deptMeshes.forEach((m,i)=>{m.beacon.position.y=2.85+Math.sin(t*1.3+i)*.08;});if(!reduceMotion){camera.position.lerp(cameraGoal,.045);controls.target.lerp(targetGoal,.045);controls.update();}else{camera.position.copy(cameraGoal);controls.target.copy(targetGoal);controls.update();}renderer.render(scene,camera);}
   animate();window.addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
