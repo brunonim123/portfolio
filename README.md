@@ -20,14 +20,16 @@ Published address: https://brunonim123.github.io/portfolio/
 
 - `index.html` — homepage and portfolio sections
 - `assets/css/styles.css` — shared visual foundation and responsive styles
-- `assets/js/app.js` — department data, archive search and interactive 3D facility
+- `assets/js/app.js` — department design systems, newsroom feed, searchable archive and interactive 3D facility
+- `data/` — future structured portfolio content and publishing data
+- Journal and credentials sections — development notes, learning records and verified certificate placeholders
 - `assets/images/` — favicon and social preview artwork
 - `404.html` — custom not-found page
 
 ## Content integrity
 
-Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add new archive records to the data source in `assets/js/app.js` until a dedicated content workflow is introduced. Do not publish private information, credentials, API keys or personal contact details.
+Only verified work, dates, qualifications, project statuses and achievements should be presented as facts. Add new archive records to the data source in `assets/js/app.js` until a dedicated content workflow is introduced. Record real progress, failed experiments, pauses and discontinued work with accurate dates and evidence. The archive can be filtered by type, status and department. Do not publish private information, credentials, API keys or personal contact details.
 
 ## Technical notes
 
-The facility uses Three.js from jsDelivr. If the external module is unavailable or WebGL cannot start, the page presents a static fallback and all departments remain accessible through the HTML controls. GitHub Pages is static hosting; server-side accounts, private admin tools, databases, transactional email and secure form processing require a separate backend.
+Each department has a distinct accent colour, font treatment, environment palette and profile. The newsroom and archive share the same record source. The facility uses Three.js from jsDelivr. If the external module is unavailable or WebGL cannot start, the page presents a static fallback and all departments remain accessible through the HTML controls. GitHub Pages is static hosting; server-side accounts, private admin tools, databases, transactional email and secure form processing require a separate backend.
