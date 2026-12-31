@@ -155,6 +155,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.9.0; assets/js/app.js and assets/css/styles.css"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Facility model ground alignment and full-screen viewing",
+      "description": "Corrected department building elevation so each structure sits on the facility platform, widened the platform to support the full campus layout, adjusted the overview camera to frame the complete model, and expanded the interactive scene to full viewport height and page width.",
+      "status": "active",
+      "department": "software",
+      "evidence": "Portfolio v1.10.0; assets/js/app.js and assets/css/styles.css"
     }
   ],
   "projects": [
