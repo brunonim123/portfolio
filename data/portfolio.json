@@ -128,6 +128,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "Public repository documentation: brunonim123/bruno-aero-flow, bruno-aero-hypnos-ai, bruno-aero-jarvis, imperium.game and bruno-aero"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Project directory added to deployment validation",
+      "description": "Extended the GitHub Pages workflow to check JavaScript syntax, validate the structured project catalogue and confirm required portfolio sections are present before publishing.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.7.1; .github/workflows/pages.yml"
     }
   ],
   "projects": [
