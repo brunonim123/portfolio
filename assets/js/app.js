@@ -9,6 +9,7 @@ const departments=[
 {id:"operations",n:"08",name:"Project Operations",short:"OPERATIONS",desc:"Project planning, technical documentation, systems thinking and coordination.",color:"#91b2c1",bg:"#1e2e37",font:"'DM Mono',monospace",room:"Operations control",mission:"Keep multidisciplinary work understandable through planning, documentation, versioning and honest status reporting.",focus:["Project planning","Technical documentation","Release history","Risk and decision logs"],studio:"Project operations centre"}
 ];
 let records=[];
+let projectRecords=[];
 const $=s=>document.querySelector(s);
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function renderDepartments(){
@@ -41,6 +42,18 @@ function selectDepartment(id){
  tourIndex=departments.findIndex(x=>x.id===id);const indicator=$("#tour-indicator");if(indicator)indicator.textContent=d.n+" / 08 · "+d.short;
  if(window.facilitySelect)window.facilitySelect(id);
 }
+function renderProjects(){
+ const filter=$("#project-filter").value;
+ const filtered=projectRecords.filter(p=>filter==="all"||p.department===filter);
+ $("#project-count").textContent=String(filtered.length).padStart(2,"0")+" PROJECT"+(filtered.length===1?"":"S");
+ $("#project-grid").innerHTML=filtered.map((p,i)=>`<article class="project-card" style="--project-accent:${escapeHtml(p.accent||"#8fa3ad")}">
+  <div class="project-card-top"><span>${String(i+1).padStart(2,"0")} / ${escapeHtml(p.department.toUpperCase())}</span><span class="project-stage">${escapeHtml(p.stage.toUpperCase())}</span></div>
+  <h3>${escapeHtml(p.title)}</h3><p class="project-description">${escapeHtml(p.description)}</p>
+  <ul class="project-tags">${(p.capabilities||[]).map(tag=>`<li>${escapeHtml(tag)}</li>`).join("")}</ul>
+  <details class="project-scope"><summary>TECHNICAL SCOPE & LIMITATIONS <span>＋</span></summary><p>${escapeHtml(p.scope)}</p></details>
+  <a class="project-source" href="${escapeHtml(p.repository)}" target="_blank" rel="noopener noreferrer">VIEW SOURCE REPOSITORY <span>↗</span></a>
+ </article>`).join("");
+}
 function renderNewsFeed(){const feed=$("#news-feed");if(!feed)return;const news=records.filter(r=>r.type==="news").slice().reverse();feed.innerHTML=news.map(r=>"<article class=\"news-item\"><span>"+r.date+" / "+r.dept.toUpperCase()+"</span><h4>"+escapeHtml(r.title)+"</h4><p>"+escapeHtml(r.description)+"</p></article>").join("");}
 renderDepartments();selectDepartment(activeDept);
 function stepTour(direction){tourIndex=(tourIndex+direction+departments.length)%departments.length;selectDepartment(departments[tourIndex].id);}
@@ -56,6 +69,7 @@ async function loadArchiveData(){
  }catch(error){console.error("Could not load portfolio archive data.",error);$("#archive-list").innerHTML="<p class='archive-disclaimer'>The archive data could not be loaded. Please try again later.</p>";}
 }
 loadArchiveData();
+$("#project-filter").addEventListener("change",renderProjects);
 $("#archive-search").addEventListener("input",renderArchive);$("#type-filter").addEventListener("change",renderArchive);$("#status-filter").addEventListener("change",renderArchive);$("#department-filter").addEventListener("change",renderArchive);
 try{if(localStorage.getItem("portfolio-theme")==="light")document.body.classList.add("light");}catch(e){}
 $("#theme-toggle").textContent=document.body.classList.contains("light")?"☼":"◐";
