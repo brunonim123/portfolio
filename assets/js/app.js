@@ -1,0 +1,98 @@
+const departments=[
+{id:"robotics",n:"01",name:"Robotics & Autonomous Systems",short:"ROBOTICS",desc:"Autonomous machines, robotics, sensing and intelligent physical systems.",color:"#63a8bc",bg:"#142a34",font:"'Barlow Condensed',sans-serif",room:"Robotics laboratory"},
+{id:"ai",n:"02",name:"Artificial Intelligence",short:"INTELLIGENCE",desc:"Machine learning, computer vision, intelligent tools and applied AI research.",color:"#9aa9df",bg:"#1a2037",font:"'Manrope',sans-serif",room:"Computational research suite"},
+{id:"aerospace",n:"03",name:"Aerospace Engineering",short:"AEROSPACE",desc:"Aerodynamics, aircraft concepts, flight systems and aerospace investigation.",color:"#b4c3ca",bg:"#252d34",font:"'Barlow Condensed',sans-serif",room:"Aerospace hangar"},
+{id:"software",n:"04",name:"Software Engineering",short:"SOFTWARE",desc:"Software architecture, applications, simulation tools and engineering systems.",color:"#8fc39b",bg:"#1c3025",font:"'DM Mono',monospace",room:"Software studio"},
+{id:"electronics",n:"05",name:"Electronics & Embedded Systems",short:"ELECTRONICS",desc:"Embedded computing, electronic design, sensors and connected devices.",color:"#d5b875",bg:"#332b1d",font:"'DM Mono',monospace",room:"Electronics test laboratory"},
+{id:"mechanical",n:"06",name:"Mechanical Engineering",short:"MECHANICAL",desc:"Mechanical design, mechanisms, CAD, materials and physical prototyping.",color:"#aeb9c6",bg:"#252c35",font:"'Barlow Condensed',sans-serif",room:"Mechanical workshop"},
+{id:"research",n:"07",name:"Research & Development",short:"RESEARCH",desc:"Technical research, feasibility studies, experiments and new concepts.",color:"#b4a9d8",bg:"#29263a",font:"'Manrope',sans-serif",room:"Research library"},
+{id:"operations",n:"08",name:"Project Operations",short:"OPERATIONS",desc:"Project planning, technical documentation, systems thinking and coordination.",color:"#91b2c1",bg:"#1e2e37",font:"'DM Mono',monospace",room:"Operations control"}
+];
+const records=[
+{date:"31 DEC 2026",type:"milestone",title:"Portfolio foundation",description:"The initial structure and visual foundation of the personal engineering portfolio.",status:"active",dept:"operations"},
+{date:"31 DEC 2026",type:"research",title:"Eight-department design system",description:"Established the multidisciplinary facility concept and individual department identities.",status:"research",dept:"research"}
+];
+const $=s=>document.querySelector(s);
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderDepartments(){
+ const list=$("#facility-departments"),grid=$("#department-grid");
+ list.innerHTML=departments.map(d=>`<button class="facility-dept" data-dept="${d.id}" style="--dept:${d.color}"><span class="dept-number">${d.n}</span><span class="dept-name">${d.short}</span></button>`).join("");
+ grid.innerHTML=departments.map(d=>`<article class="department-card" data-dept="${d.id}" style="--dept:${d.color};--dept-font:${d.font};background:linear-gradient(145deg,${d.bg},var(--bg2) 72%)"><div class="dept-top"><span>${d.n} / DIVISION</span><span>↗</span></div><h3>${d.name}</h3><p>${d.desc}</p><span class="dept-open">↗</span></article>`).join("");
+ document.querySelectorAll("[data-dept]").forEach(el=>el.addEventListener("click",()=>selectDepartment(el.dataset.dept)));
+}
+function renderArchive(){
+ const q=$("#archive-search").value.trim().toLowerCase(),type=$("#type-filter").value,status=$("#status-filter").value;
+ const filtered=records.filter(r=>(type==="all"||r.type===type)&&(status==="all"||r.status===status)&&[r.title,r.description,r.dept,r.status,r.type].join(" ").toLowerCase().includes(q));
+ $("#result-count").textContent=String(filtered.length).padStart(2,"0")+" RECORD"+(filtered.length===1?"":"S");
+ $("#archive-list").innerHTML=filtered.map(r=>`<article class="archive-item"><span class="archive-date">${r.date}</span><div><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p></div><span class="archive-status">${r.status.toUpperCase()}</span><span class="archive-arrow">↗</span></article>`).join("");
+ $("#empty-state").hidden=filtered.length!==0;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let activeDept=departments[0].id;
+function selectDepartment(id){
+ const d=departments.find(x=>x.id===id);if(!d)return;activeDept=id;
+ document.querySelectorAll(".facility-dept").forEach(el=>el.classList.toggle("active",el.dataset.dept===id));
+ document.documentElement.style.setProperty("--active-dept",d.color);
+ const label=$("#scene-coordinates");if(label)label.textContent=d.n+" / "+d.room.toUpperCase();
+ if(window.facilitySelect)window.facilitySelect(id);
+}
+renderDepartments();renderArchive();selectDepartment(activeDept);
+$("#archive-search").addEventListener("input",renderArchive);$("#type-filter").addEventListener("change",renderArchive);$("#status-filter").addEventListener("change",renderArchive);
+$("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("light");$("#theme-toggle").textContent=document.body.classList.contains("light")?"☼":"◐";});
+$("#menu-toggle").addEventListener("click",()=>{const nav=$("#mobile-nav"),open=$("#menu-toggle").getAttribute("aria-expanded")==="true";$("#menu-toggle").setAttribute("aria-expanded",String(!open));nav.hidden=open;});
+$("#mobile-nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("#mobile-nav").hidden=true;$("#menu-toggle").setAttribute("aria-expanded","false");}));
+$("#year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".section-heading,.principle-grid article,.contact-panel").forEach(el=>{el.classList.add("reveal");observer.observe(el);});
+
+async function initFacility(){
+ const canvas=$("#facility-canvas"),fallback=$("#scene-fallback");
+ try{
+  const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js");
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:window.devicePixelRatio<2,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x101c25,18,52);
+  const camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(12,11,17);
+  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=9;controls.maxDistance=32;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,1.2,0);
+  scene.add(new THREE.HemisphereLight(0xbfd6e2,0x17212a,2.1));
+  const key=new THREE.DirectionalLight(0xe2f0f5,2.6);key.position.set(8,15,10);scene.add(key);
+  const rim=new THREE.PointLight(0x668fa5,24,35);rim.position.set(-9,7,-6);scene.add(rim);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x101b23,roughness:.9,metalness:.15}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+  const grid=new THREE.GridHelper(48,48,0x4d7182,0x29414e);grid.position.y=-.1;scene.add(grid);
+  const mat=(color,metal=.5,rough=.45)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
+  const baseMat=mat(0x253946,.65,.48),trimMat=mat(0x718d9b,.7,.32),glassMat=new THREE.MeshPhysicalMaterial({color:0x52798b,metalness:.55,roughness:.2,transparent:true,opacity:.72});
+  const facility=new THREE.Group();scene.add(facility);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(17,.35,12),baseMat);floor.position.y=.15;facility.add(floor);
+  const atrium=new THREE.Mesh(new THREE.BoxGeometry(5,4.5,5),glassMat);atrium.position.set(0,2.55,0);facility.add(atrium);
+  const atriumFrame=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.12,4.62,5.12));const frame=new THREE.LineSegments(atriumFrame,new THREE.LineBasicMaterial({color:0xa4c3cf,transparent:true,opacity:.8}));frame.position.copy(atrium.position);facility.add(frame);
+  const centralCore=new THREE.Mesh(new THREE.CylinderGeometry(.72,.95,2.6,8,1,true),new THREE.MeshStandardMaterial({color:0x6e9aaa,emissive:0x183a49,metalness:.75,roughness:.25,side:THREE.DoubleSide}));centralCore.position.set(0,2.6,0);facility.add(centralCore);
+  const deptMeshes=[];
+  const positions=[[-5.3,1.2,-3.6],[-1.8,1.2,-4.4],[5.2,1.2,-3.5],[5.4,1.2,3.5],[1.8,1.2,4.3],[-5.2,1.2,3.5],[-8,1.2,0],[8,1.2,0]];
+  departments.forEach((d,i)=>{
+   const group=new THREE.Group();group.position.set(...positions[i]);group.userData.dept=d.id;
+   const color=new THREE.Color(d.color);
+   const building=new THREE.Mesh(new THREE.BoxGeometry(3.3,2.35,2.7),mat(0x263a46,.65,.38));building.position.y=1.3;group.add(building);
+   const roof=new THREE.Mesh(new THREE.BoxGeometry(3.42,.12,2.82),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.16,metalness:.65,roughness:.3}));roof.position.y=2.52;group.add(roof);
+   const windowMat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.3,metalness:.3,roughness:.2});
+   for(let w=0;w<3;w++){const win=new THREE.Mesh(new THREE.BoxGeometry(.72,.62,.045),windowMat);win.position.set(-.9+w*.9,1.35,1.37);group.add(win);}
+   const side=new THREE.Mesh(new THREE.BoxGeometry(.05,1.35,1.7),trimMat);side.position.set(1.68,1.2,0);group.add(side);
+   const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.48,8),new THREE.MeshBasicMaterial({color}));beacon.position.set(0,2.85,0);group.add(beacon);
+   const glow=new THREE.PointLight(color,1.8,5);glow.position.set(0,3.1,0);group.add(glow);
+   facility.add(group);deptMeshes.push({id:d.id,group,building,roof,beacon,color});
+  });
+  for(let x=-1;x<=1;x+=2){const beam=new THREE.Mesh(new THREE.BoxGeometry(.18,3.5,.18),trimMat);beam.position.set(x*2.45,2.1,0);facility.add(beam);}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.9,.035,8,100),new THREE.MeshBasicMaterial({color:0x779eae,transparent:true,opacity:.65}));ring.rotation.x=Math.PI/2;ring.position.y=4.7;facility.add(ring);
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let hovered=null;
+  function hitTest(e){const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(deptMeshes.map(x=>x.group),true);if(hits.length){let obj=hits[0].object;while(obj&&!obj.userData.dept)obj=obj.parent;return obj?.userData.dept||null;}return null;}
+  canvas.addEventListener("pointermove",e=>{const id=hitTest(e);canvas.style.cursor=id?"pointer":"grab";hovered=id;});
+  canvas.addEventListener("click",e=>{const id=hitTest(e);if(id)selectDepartment(id);});
+  window.facilitySelect=id=>{deptMeshes.forEach(m=>{const selected=m.id===id;m.roof.material.emissiveIntensity=selected?.7:.16;m.building.scale.y=selected?1.06:1;m.group.position.y=selected?1.35:1.2;});};
+  $("#reset-view").addEventListener("click",()=>{camera.position.set(12,11,17);controls.target.set(0,1.2,0);controls.update();});
+  const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(canvas);
+  let raf=0;const clock=new THREE.Clock();
+  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();centralCore.rotation.y=t*.22;ring.rotation.z=t*.08;deptMeshes.forEach((m,i)=>{m.beacon.position.y=2.85+Math.sin(t*1.3+i)*.08;});if(!reduceMotion)controls.update();renderer.render(scene,camera);}
+  animate();window.addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
+ }catch(error){console.warn("3D facility unavailable; showing accessible fallback.",error);canvas.hidden=true;fallback.hidden=false;}
+}
+initFacility();
