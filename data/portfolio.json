@@ -83,6 +83,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "data/portfolio.json and assets/js/app.js"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Archive records now include evidence details",
+      "description": "Expanded each archive entry with an optional details panel showing its record type, department and supporting evidence. Search now also checks evidence text. Corrected a stray markup character and added the About link to desktop navigation.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.4.1; assets/js/app.js, assets/css/styles.css and index.html"
     }
   ]
 }
