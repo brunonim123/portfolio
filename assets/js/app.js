@@ -30,6 +30,7 @@ function renderArchive(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let activeDept=departments[0].id;
+let tourIndex=0;
 function selectDepartment(id){
  const d=departments.find(x=>x.id===id);if(!d)return;activeDept=id;
  document.documentElement.style.setProperty('--dept-accent',d.color);
@@ -42,7 +43,6 @@ function selectDepartment(id){
 }
 function renderNewsFeed(){const feed=$("#news-feed");if(!feed)return;const news=records.filter(r=>r.type==="news").slice().reverse();feed.innerHTML=news.map(r=>"<article class=\"news-item\"><span>"+r.date+" / "+r.dept.toUpperCase()+"</span><h4>"+escapeHtml(r.title)+"</h4><p>"+escapeHtml(r.description)+"</p></article>").join("");}
 renderDepartments();selectDepartment(activeDept);
-let tourIndex=0;
 function stepTour(direction){tourIndex=(tourIndex+direction+departments.length)%departments.length;selectDepartment(departments[tourIndex].id);}
 $("#tour-previous").addEventListener("click",()=>stepTour(-1));
 $("#tour-next").addEventListener("click",()=>stepTour(1));
