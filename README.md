@@ -39,3 +39,6 @@ Each department has a distinct accent colour, font treatment, environment palett
 Each department profile includes expandable exploration panels based on its published focus areas. These are navigation and documentation placeholders, not claims that interactive engineering demonstrations are already complete. Add a project record and evidence before presenting a demonstration as operational.
 
 Release note: v1.9.0 adds expandable, department-themed workspace exploration panels. The panels are intentionally labelled as documentation placeholders until real demonstrations and evidence are published.
+
+### Full-screen 3D facility
+The facility is a full-bleed, viewport-height section within the normal scrolling homepage. Department buildings are aligned to the shared platform; the initial camera frames the whole campus, while selecting a department moves the camera toward that workspace. Use Reset View to return to the campus overview. The scene remains an evolving stylised model rather than a photorealistic facility.
