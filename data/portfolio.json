@@ -92,6 +92,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.4.1; assets/js/app.js, assets/css/styles.css and index.html"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Department environments and guided tour expanded",
+      "description": "Added distinct equipment installations to the interactive 3D facility for robotics, AI, aerospace testing, software infrastructure, electronics, mechanical systems, research and project operations. Added previous/next guided department navigation and a live tour indicator.",
+      "status": "prototype",
+      "department": "operations",
+      "evidence": "GitHub commit: portfolio v1.5.0; assets/js/app.js, assets/css/styles.css and index.html"
     }
   ]
 }
