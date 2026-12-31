@@ -46,3 +46,7 @@ The facility is a full-bleed, viewport-height section within the normal scrollin
 
 ### Sculpted facility layout and direct department information
 Release note: v1.11.0 replaces the plain rectangular platform with a shaped campus footprint and adds a live information panel inside the 3D scene. Selecting a department building updates its mission and focus areas in the scene; the full profile remains available in the department section below. The model remains a stylised procedural prototype, not a photorealistic facility.
+
+
+### Open central courtyard
+Release note: v1.12.0 removes the oversized transparent atrium box and its rectangular wireframe. The centre is now an open circular courtyard with low-profile paving and a subtle perimeter ring. The central feature remains a stylised procedural 3D element.
