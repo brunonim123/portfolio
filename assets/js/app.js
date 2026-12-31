@@ -142,9 +142,9 @@ async function initFacility(){
   function hitTest(e){const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(deptMeshes.map(x=>x.group),true);if(hits.length){let obj=hits[0].object;while(obj&&!obj.userData.dept)obj=obj.parent;return obj?.userData.dept||null;}return null;}
   canvas.addEventListener("pointermove",e=>{const id=hitTest(e);canvas.style.cursor=id?"pointer":"grab";hovered=id;});
   canvas.addEventListener("click",e=>{const id=hitTest(e);if(id)selectDepartment(id);});
-  window.facilitySelect=id=>{const chosen=deptMeshes.find(m=>m.id===id);deptMeshes.forEach(m=>{const selected=m.id===id;m.roof.material.emissiveIntensity=selected?.7:.16;m.building.scale.y=selected?1.06:1;m.group.position.y=selected?1.35:1.2;});if(chosen){cameraGoal.set(chosen.group.position.x+5.5,chosen.group.position.y+4.2,chosen.group.position.z+6.5);targetGoal.set(chosen.group.position.x,1.3,chosen.group.position.z);}};
-  window.facilitySelect(activeDept);
-  $("#reset-view").addEventListener("click",()=>{cameraGoal.set(12,11,17);targetGoal.set(0,1.2,0);});
+  window.facilitySelect=(id,focus=true)=>{const chosen=deptMeshes.find(m=>m.id===id);deptMeshes.forEach(m=>{const selected=m.id===id;m.roof.material.emissiveIntensity=selected?.7:.16;m.building.scale.y=selected?1.06:1;});if(chosen&&focus){cameraGoal.set(chosen.group.position.x+6.5,5.8,chosen.group.position.z+8.5);targetGoal.set(chosen.group.position.x,1.3,chosen.group.position.z);}};
+  window.facilitySelect(activeDept,false);
+  $("#reset-view").addEventListener("click",()=>{cameraGoal.set(24,20,28);targetGoal.set(0,1.3,0);});
   const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(canvas.parentElement);resize();
   let raf=0;const clock=new THREE.Clock();
   function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();centralCore.rotation.y=t*.22;ring.rotation.z=t*.08;deptMeshes.forEach((m,i)=>{m.beacon.position.y=2.85+Math.sin(t*1.3+i)*.08;});if(!reduceMotion){camera.position.lerp(cameraGoal,.045);controls.target.lerp(targetGoal,.045);controls.update();}else{camera.position.copy(cameraGoal);controls.target.copy(targetGoal);controls.update();}renderer.render(scene,camera);}
