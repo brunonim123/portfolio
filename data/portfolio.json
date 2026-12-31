@@ -74,6 +74,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "assets/js/app.js"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Structured publishing data introduced",
+      "description": "Moved public archive entries into a dedicated JSON file in the GitHub repository, making updates easier to review and publish through GitHub Pages.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "data/portfolio.json and assets/js/app.js"
     }
   ]
 }
