@@ -33,3 +33,7 @@ Only verified work, dates, qualifications, project statuses and achievements sho
 ## Technical notes
 
 Each department has a distinct accent colour, font treatment, environment palette and profile. The newsroom and archive share the same record source. The project directory is also driven by this file and links to the source repositories, documented capabilities and known limitations. The facility uses Three.js from jsDelivr. If the external module is unavailable or WebGL cannot start, the page presents a static fallback and all departments remain accessible through the HTML controls. GitHub Pages is static hosting; server-side accounts, private admin tools, databases, transactional email and secure form processing require a separate backend.
+
+
+### Department workspaces
+Each department profile includes expandable exploration panels based on its published focus areas. These are navigation and documentation placeholders, not claims that interactive engineering demonstrations are already complete. Add a project record and evidence before presenting a demonstration as operational.
