@@ -14,7 +14,7 @@ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches
 function renderDepartments(){
  const list=$("#facility-departments"),grid=$("#department-grid");
  list.innerHTML=departments.map(d=>`<button class="facility-dept" data-dept="${d.id}" style="--dept:${d.color}"><span class="dept-number">${d.n}</span><span class="dept-name">${d.short}</span></button>`).join("");
- grid.innerHTML=departments.map(d=>`<article class="department-card" data-dept="${d.id}" style="--dept:${d.color};--dept-font:${d.font};background:linear-gradient(145deg,${d.bg},var(--bg2) 72%)"><div class="dept-top"><span>${d.n} / DIVISION</span><span>↗</span></div><h3>${d.name}</h3><p>${d.desc}</p><span class="dept-open">↗</span></article>`).join("");
+ grid.innerHTML=departments.map(d=>`<button type="button" class="department-card" data-dept="${d.id}" aria-label="Explore ${d.name}" style="--dept:${d.color};--dept-font:${d.font};background:linear-gradient(145deg,${d.bg},var(--bg2) 72%)"><span class="dept-top"><span>${d.n} / DIVISION</span><span aria-hidden="true">↗</span></span><h3>${d.name}</h3><p>${d.desc}</p><span class="dept-open" aria-hidden="true">↗</span></button>`).join("");
  document.querySelectorAll("[data-dept]").forEach(el=>el.addEventListener("click",()=>selectDepartment(el.dataset.dept)));
 }
 function renderArchive(){
@@ -36,7 +36,7 @@ function selectDepartment(id){
  document.documentElement.style.setProperty('--dept-accent',d.color);
  const detail=$("#department-detail");
  if(detail){detail.style.setProperty('--dept',d.color);detail.style.setProperty('--dept-bg',d.bg);detail.style.setProperty('--dept-font',d.font);detail.innerHTML='<div class="department-detail-head"><div><span class="detail-kicker">'+d.n+' / DIVISION PROFILE</span><h3>'+escapeHtml(d.name)+'</h3></div><span class="detail-room">'+escapeHtml(d.studio.toUpperCase())+'</span></div><p class="detail-mission">'+escapeHtml(d.mission)+'</p><div class="detail-focus"><span class="detail-kicker">CORE AREAS</span><ul>'+d.focus.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><div class="detail-foot"><span>DESIGN SYSTEM / '+d.short+'</span><span>THEME '+d.color.toUpperCase()+'</span></div>';}
- document.querySelectorAll('.facility-dept').forEach(el=>el.classList.toggle('active',el.dataset.dept===id));
+ document.querySelectorAll('.facility-dept').forEach(el=>el.classList.toggle('active',el.dataset.dept===id));document.querySelectorAll(".department-card").forEach(el=>el.classList.toggle("active",el.dataset.dept===id));
  const label=$("#scene-coordinates");if(label)label.textContent=d.n+' / '+d.room.toUpperCase();
  tourIndex=departments.findIndex(x=>x.id===id);const indicator=$("#tour-indicator");if(indicator)indicator.textContent=d.n+" / 08 · "+d.short;
  if(window.facilitySelect)window.facilitySelect(id);
