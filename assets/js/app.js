@@ -8,14 +8,7 @@ const departments=[
 {id:"research",n:"07",name:"Research & Development",short:"RESEARCH",desc:"Technical research, feasibility studies, experiments and new concepts.",color:"#b4a9d8",bg:"#29263a",font:"'Manrope',sans-serif",room:"Research library",mission:"Turn questions into structured investigations, recording sources, assumptions, methods and conclusions.",focus:["Literature research","Feasibility studies","Experiment design","Technical writing"],studio:"Research and analysis suite"},
 {id:"operations",n:"08",name:"Project Operations",short:"OPERATIONS",desc:"Project planning, technical documentation, systems thinking and coordination.",color:"#91b2c1",bg:"#1e2e37",font:"'DM Mono',monospace",room:"Operations control",mission:"Keep multidisciplinary work understandable through planning, documentation, versioning and honest status reporting.",focus:["Project planning","Technical documentation","Release history","Risk and decision logs"],studio:"Project operations centre"}
 ];
-const records=[
-{date:"31 DEC 2026",type:"milestone",title:"Portfolio repository foundation",description:"Created the initial GitHub Pages website structure, responsive styling, navigation and deployment workflow.",status:"active",dept:"operations"},
-{date:"31 DEC 2026",type:"research",title:"Eight-department facility concept",description:"Defined eight engineering divisions and their separate colour, typography and environment directions.",status:"research",dept:"research"},
-{date:"31 DEC 2026",type:"milestone",title:"Interactive 3D facility prototype",description:"Added a procedural Three.js facility model with department selection, orbit controls and a fallback view.",status:"prototype",dept:"robotics"},
-{date:"31 DEC 2026",type:"news",title:"Portfolio foundation release",description:"The first public-facing foundation of the multidisciplinary engineering portfolio was committed to GitHub.",status:"active",dept:"operations"},
-{date:"31 DEC 2026",type:"news",title:"Journal and credentials areas added",description:"Added dedicated areas for development notes, learning records, skills and verified certificates. No certificates are claimed yet.",status:"active",dept:"research"},
-{date:"31 DEC 2026",type:"learning",title:"Documenting the development process",description:"The archive is being structured to record research, decisions, unsuccessful experiments, pauses and discontinued work alongside progress.",status:"research",dept:"operations"}
-];
+let records=[];
 const $=s=>document.querySelector(s);
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function renderDepartments(){
@@ -43,7 +36,17 @@ function selectDepartment(id){
  if(window.facilitySelect)window.facilitySelect(id);
 }
 function renderNewsFeed(){const feed=$("#news-feed");if(!feed)return;const news=records.filter(r=>r.type==="news").slice().reverse();feed.innerHTML=news.map(r=>"<article class=\"news-item\"><span>"+r.date+" / "+r.dept.toUpperCase()+"</span><h4>"+escapeHtml(r.title)+"</h4><p>"+escapeHtml(r.description)+"</p></article>").join("");}
-renderDepartments();renderArchive();renderNewsFeed();selectDepartment(activeDept);
+renderDepartments();selectDepartment(activeDept);
+async function loadArchiveData(){
+ try{
+  const response=await fetch(new URL("../../data/portfolio.json",import.meta.url));
+  if(!response.ok)throw new Error("Archive data request failed: "+response.status);
+  const data=await response.json();
+  records=(data.records||[]).map(r=>({...r,dept:r.department||r.dept,date:/^\\d{4}-\\d{2}-\\d{2}$/.test(r.date)?new Date(r.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase():r.date}));
+  renderArchive();renderNewsFeed();
+ }catch(error){console.error("Could not load portfolio archive data.",error);$("#archive-list").innerHTML="<p class='archive-disclaimer'>The archive data could not be loaded. Please try again later.</p>";}
+}
+loadArchiveData();
 $("#archive-search").addEventListener("input",renderArchive);$("#type-filter").addEventListener("change",renderArchive);$("#status-filter").addEventListener("change",renderArchive);$("#department-filter").addEventListener("change",renderArchive);
 try{if(localStorage.getItem("portfolio-theme")==="light")document.body.classList.add("light");}catch(e){}
 $("#theme-toggle").textContent=document.body.classList.contains("light")?"☼":"◐";
