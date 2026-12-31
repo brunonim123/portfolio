@@ -173,6 +173,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "Portfolio v1.11.0; assets/js/app.js, assets/css/styles.css and index.html"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Removed the oversized central glass enclosure",
+      "description": "Removed the central transparent box and its matching rectangular wireframe from the 3D facility. Replaced them with an open circular courtyard, a low-profile paved hub and a subtle perimeter ring so the central space no longer reads as a giant glass cube.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "Portfolio v1.12.0; assets/js/app.js central courtyard geometry"
     }
   ],
   "projects": [
