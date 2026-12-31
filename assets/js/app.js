@@ -97,6 +97,17 @@ async function initFacility(){
    const side=new THREE.Mesh(new THREE.BoxGeometry(.05,1.35,1.7),trimMat);side.position.set(1.68,1.2,0);group.add(side);
    const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.48,8),new THREE.MeshBasicMaterial({color}));beacon.position.set(0,2.85,0);group.add(beacon);
    const glow=new THREE.PointLight(color,1.8,5);glow.position.set(0,3.1,0);group.add(glow);
+   const eq=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.12,metalness:.6,roughness:.35});
+   const dark=mat(0x101b23,.7,.4);
+   const box=(w,h,z,x,y,zz,m=eq)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,z),m);o.position.set(x,y,zz);group.add(o);return o;};
+   if(d.id==="robotics"){box(1.4,.16,1.1,0,.25,-.3,dark);const arm=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,.9,12),eq);arm.position.set(-.4,1.15,-.3);group.add(arm);const joint=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),eq);joint.position.set(-.4,1.65,-.3);group.add(joint);box(.45,.12,.18,-.05,2.1,-.3);}
+   else if(d.id==="ai"){for(let k=0;k<4;k++){const node=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,1),eq);node.position.set(-.9+k*.6,1.2+(k%2)*.55,-.2);group.add(node);}const ring=new THREE.Mesh(new THREE.TorusGeometry(.95,.025,8,48),eq);ring.position.set(0,1.4,-.2);group.add(ring);}
+   else if(d.id==="aerospace"){for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.55+k*.13,.035,8,48),eq);ring.position.set(-.65+k*.65,1.35,-.3);ring.rotation.y=Math.PI/2;group.add(ring);}const wing=box(1.8,.08,.5,0,.95,.35,trimMat);wing.rotation.z=-.08;}
+   else if(d.id==="software"){for(let a=0;a<3;a++){box(.48,1.55,.42,-.7+a*.7,.98,-.42,dark);for(let b=0;b<4;b++)box(.34,.055,.035,-.7+a*.7,.42+b*.34,-.195);}}
+   else if(d.id==="electronics"){box(1.65,.08,1.15,0,.45,-.25,dark);for(let k=0;k<5;k++){box(.18,.18,.18,-.58+k*.29,.59,-.25);box(.06,.02,.72,-.58+k*.29,.56,-.25,trimMat);}}
+   else if(d.id==="mechanical"){const gear=new THREE.Mesh(new THREE.CylinderGeometry(.64,.64,.22,12),eq);gear.position.set(-.25,.72,-.25);group.add(gear);for(let k=0;k<8;k++){const tooth=box(.18,.16,.22,-.25+Math.cos(k*Math.PI/4)*.68,.72,-.25+Math.sin(k*Math.PI/4)*.68);tooth.rotation.y=-k*Math.PI/4;}}
+   else if(d.id==="research"){for(let a=0;a<3;a++){box(1.45,.12,.3,-.35,.55+a*.42,-.5,dark);for(let b=0;b<6;b++)box(.12,.28,.22,-.92+b*.23,.74+a*.42,-.5);}}
+   else{box(2.1,1.15,.12,0,1.35,-.95,dark);for(let k=0;k<3;k++)box(.52,.62,.04,-.68+k*.68,1.4,-.87);box(1.8,.12,.65,0,.55,.2,dark);}
    facility.add(group);deptMeshes.push({id:d.id,group,building,roof,beacon,color});
   });
   for(let x=-1;x<=1;x+=2){const beam=new THREE.Mesh(new THREE.BoxGeometry(.18,3.5,.18),trimMat);beam.position.set(x*2.45,2.1,0);facility.add(beam);}
