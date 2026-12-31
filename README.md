@@ -42,3 +42,7 @@ Release note: v1.9.0 adds expandable, department-themed workspace exploration pa
 
 ### Full-screen 3D facility
 The facility is a full-bleed, viewport-height section within the normal scrolling homepage. Department buildings are aligned to the shared platform; the initial camera frames the whole campus, while selecting a department moves the camera toward that workspace. Use Reset View to return to the campus overview. The scene remains an evolving stylised model rather than a photorealistic facility.
+
+
+### Sculpted facility layout and direct department information
+Release note: v1.11.0 replaces the plain rectangular platform with a shaped campus footprint and adds a live information panel inside the 3D scene. Selecting a department building updates its mission and focus areas in the scene; the full profile remains available in the department section below. The model remains a stylised procedural prototype, not a photorealistic facility.
