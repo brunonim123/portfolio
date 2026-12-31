@@ -119,6 +119,100 @@
       "status": "prototype",
       "department": "robotics",
       "evidence": "GitHub commit: portfolio v1.6.0; assets/js/app.js"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Verified project directory published",
+      "description": "Added a project directory based on the public README documentation of BRUNO AERO Flow, Hypnos AI, JARVIS, IMPERIUM.GAME and the BRUNO AERO 3D web experience. Each entry includes its current documented stage, capabilities, repository and limitations.",
+      "status": "active",
+      "department": "operations",
+      "evidence": "Public repository documentation: brunonim123/bruno-aero-flow, bruno-aero-hypnos-ai, bruno-aero-jarvis, imperium.game and bruno-aero"
+    }
+  ],
+  "projects": [
+    {
+      "id": "flow",
+      "title": "BRUNO AERO FLOW",
+      "department": "aerospace",
+      "stage": "Research prototype",
+      "accent": "#b4c3ca",
+      "description": "An open-source browser workspace for geometry inspection and educational fluid mechanics, combining model viewing with experimental lattice-Boltzmann solvers.",
+      "capabilities": [
+        "STL / OBJ inspection",
+        "2D D2Q9 educational solver",
+        "Experimental 3D D3Q19 solver",
+        "Flow-field visualisation"
+      ],
+      "scope": "This is an educational research prototype, not validated engineering CFD. Its simplified solvers have no verified turbulence closure, grid-independence study or independent experimental validation. Results must not be used for real-world design, flight-safety assessments or certification.",
+      "repository": "https://github.com/brunonim123/bruno-aero-flow"
+    },
+    {
+      "id": "hypnos",
+      "title": "HYPNOS AI",
+      "department": "ai",
+      "stage": "Local AI prototype",
+      "accent": "#9aa9df",
+      "description": "A local AI workspace connecting a replaceable inference adapter to an on-device model, with a private notes vault and a live model-status dashboard.",
+      "capabilities": [
+        "Ollama inference adapter",
+        "Qwen model integration",
+        "SQLite-backed local vault",
+        "Model-provider architecture"
+      ],
+      "scope": "The current milestone uses an existing open-weight model through Ollama; it is not a model independently trained by this project. Vision, voice, model-lab and agent workspaces remain roadmap items unless separately documented.",
+      "repository": "https://github.com/brunonim123/bruno-aero-hypnos-ai"
+    },
+    {
+      "id": "jarvis",
+      "title": "BRUNO AERO JARVIS",
+      "department": "ai",
+      "stage": "Early working prototype",
+      "accent": "#9aa9df",
+      "description": "A local-first assistant built around an Ollama agent loop, browser interface, bounded tools and Windows-focused workflows.",
+      "capabilities": [
+        "Local model connection",
+        "Streaming chat interface",
+        "Bounded tool calling",
+        "Local document search",
+        "Speech and vision interfaces"
+      ],
+      "scope": "The project is an early independent assistant, not a production-ready autonomous agent. Tool access is allow-listed and validated; desktop control is bounded and user-armed. Keep the server local because production authentication and security are not implemented.",
+      "repository": "https://github.com/brunonim123/bruno-aero-jarvis"
+    },
+    {
+      "id": "imperium",
+      "title": "IMPERIUM.GAME",
+      "department": "software",
+      "stage": "Early playable foundation",
+      "accent": "#8fc39b",
+      "description": "A multiplayer strategy simulation about governing fictional nations in shared, persistent worlds, with world creation, nation claiming and policy proposals.",
+      "capabilities": [
+        "Persistent game worlds",
+        "Invitation-code lobbies",
+        "Nation selection",
+        "Policy proposal records",
+        "Host-resolved turns"
+      ],
+      "scope": "This is an early playable foundation, not a completed or production-ready game. Turn resolution currently depends on the world creator's browser, so it is not equivalent to trusted server-side processing. Several larger systems remain roadmap work.",
+      "repository": "https://github.com/brunonim123/imperium.game"
+    },
+    {
+      "id": "aero-site",
+      "title": "BRUNO AERO 3D WEB EXPERIENCE",
+      "department": "software",
+      "stage": "Design prototype",
+      "accent": "#b4c3ca",
+      "description": "A scroll-led 3D web experience exploring an aircraft-inspired visual narrative, interactive scene transitions and a responsive public-facing presentation.",
+      "capabilities": [
+        "Three.js scene",
+        "Scroll-led storytelling",
+        "Interactive 3D sequence",
+        "Reduced-motion alternative",
+        "Static fallback"
+      ],
+      "scope": "This is a design prototype. Aircraft and drone visuals are concept illustrations with sample data, not finished products or validated engineering systems. Draft legal pages in the repository should not be treated as legal advice.",
+      "repository": "https://github.com/brunonim123/bruno-aero"
     }
   ]
 }
