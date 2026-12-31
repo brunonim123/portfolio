@@ -19,9 +19,13 @@ function renderDepartments(){
 }
 function renderArchive(){
  const q=$("#archive-search").value.trim().toLowerCase(),type=$("#type-filter").value,status=$("#status-filter").value,dept=$("#department-filter").value;
- const filtered=records.filter(r=>(type==="all"||r.type===type)&&(status==="all"||r.status===status)&&(dept==="all"||r.dept===dept)&&[r.title,r.description,r.dept,r.status,r.type].join(" ").toLowerCase().includes(q));
+ const filtered=records.filter(r=>(type==="all"||r.type===type)&&(status==="all"||r.status===status)&&(dept==="all"||r.dept===dept)&&[r.title,r.description,r.dept,r.status,r.type,r.evidence].join(" ").toLowerCase().includes(q));
  $("#result-count").textContent=String(filtered.length).padStart(2,"0")+" RECORD"+(filtered.length===1?"":"S");
- $("#archive-list").innerHTML=filtered.map(r=>`<article class="archive-item"><span class="archive-date">${r.date}</span><div><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p></div><span class="archive-status">${r.status.toUpperCase()}</span><span class="archive-arrow">↗</span></article>`).join("");
+ $("#archive-list").innerHTML=filtered.map(r=>{
+  const department=departments.find(d=>d.id===r.dept);
+  const departmentName=department?department.name:r.dept||"Unassigned";
+  return `<article class="archive-item"><span class="archive-date">${escapeHtml(r.date)}</span><div class="archive-copy"><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.description)}</p><details class="archive-more"><summary>RECORD DETAILS <span>＋</span></summary><div class="archive-more-content"><span>TYPE / ${escapeHtml(String(r.type||"record").replace(/-/g," ").toUpperCase())}</span><span>DEPARTMENT / ${escapeHtml(departmentName.toUpperCase())}</span><p>EVIDENCE / ${escapeHtml(r.evidence||"Not supplied")}</p></div></details></div><span class="archive-status">${escapeHtml(String(r.status||"unclassified").toUpperCase())}</span><span class="archive-arrow" aria-hidden="true">↗</span></article>`;
+ }).join("");
  $("#empty-state").hidden=filtered.length!==0;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
