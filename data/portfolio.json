@@ -110,6 +110,15 @@
       "status": "active",
       "department": "operations",
       "evidence": "GitHub commit: portfolio v1.5.1; assets/js/app.js and assets/css/styles.css"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "news",
+      "title": "Guided facility navigation now moves the camera",
+      "description": "Selecting a department now smoothly moves the 3D camera toward its workspace, while the reset control returns to the full facility view. The tour indicator, department selection and visual focus stay synchronised.",
+      "status": "prototype",
+      "department": "robotics",
+      "evidence": "GitHub commit: portfolio v1.6.0; assets/js/app.js"
     }
   ]
 }
