@@ -9,8 +9,12 @@ const departments=[
 {id:"operations",n:"08",name:"Project Operations",short:"OPERATIONS",desc:"Project planning, technical documentation, systems thinking and coordination.",color:"#91b2c1",bg:"#1e2e37",font:"'DM Mono',monospace",room:"Operations control"}
 ];
 const records=[
-{date:"31 DEC 2026",type:"milestone",title:"Portfolio foundation",description:"The initial structure and visual foundation of the personal engineering portfolio.",status:"active",dept:"operations"},
-{date:"31 DEC 2026",type:"research",title:"Eight-department design system",description:"Established the multidisciplinary facility concept and individual department identities.",status:"research",dept:"research"}
+{date:"31 DEC 2026",type:"milestone",title:"Portfolio repository foundation",description:"Created the initial GitHub Pages website structure, responsive styling, navigation and deployment workflow.",status:"active",dept:"operations"},
+{date:"31 DEC 2026",type:"research",title:"Eight-department facility concept",description:"Defined eight engineering divisions and their separate colour, typography and environment directions.",status:"research",dept:"research"},
+{date:"31 DEC 2026",type:"milestone",title:"Interactive 3D facility prototype",description:"Added a procedural Three.js facility model with department selection, orbit controls and a fallback view.",status:"prototype",dept:"robotics"},
+{date:"31 DEC 2026",type:"news",title:"Portfolio foundation release",description:"The first public-facing foundation of the multidisciplinary engineering portfolio was committed to GitHub.",status:"active",dept:"operations"},
+{date:"31 DEC 2026",type:"news",title:"Journal and credentials areas added",description:"Added dedicated areas for development notes, learning records, skills and verified certificates. No certificates are claimed yet.",status:"active",dept:"research"},
+{date:"31 DEC 2026",type:"learning",title:"Documenting the development process",description:"The archive is being structured to record research, decisions, unsuccessful experiments, pauses and discontinued work alongside progress.",status:"research",dept:"operations"}
 ];
 const $=s=>document.querySelector(s);
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
