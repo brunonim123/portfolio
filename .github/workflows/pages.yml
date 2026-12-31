@@ -24,6 +24,33 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Validate JavaScript syntax
         run: node --check assets/js/app.js
+      - name: Validate structured portfolio data
+        run: |
+          node --input-type=commonjs - <<'NODE'
+          const fs = require('node:fs');
+          const data = JSON.parse(fs.readFileSync('data/portfolio.json', 'utf8'));
+          if (!Array.isArray(data.records) || !Array.isArray(data.projects)) {
+            throw new Error('Portfolio data must contain records and projects arrays.');
+          }
+          const ids = new Set();
+          for (const project of data.projects) {
+            if (!project.id || ids.has(project.id)) throw new Error('Project IDs must be present and unique.');
+            ids.add(project.id);
+            for (const field of ['title', 'department', 'stage', 'description', 'scope', 'repository']) {
+              if (!project[field]) throw new Error('Project ' + project.id + ' is missing ' + field + '.');
+            }
+            if (!project.repository.startsWith('https://github.com/')) {
+              throw new Error('Project links must point to GitHub repositories.');
+            }
+          }
+          console.log('Validated ' + data.records.length + ' archive records and ' + data.projects.length + ' project entries.');
+          NODE
+      - name: Check required portfolio sections
+        run: |
+          grep -q 'id="facility"' index.html
+          grep -q 'id="departments"' index.html
+          grep -q 'id="projects"' index.html
+          grep -q 'id="archive"' index.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
