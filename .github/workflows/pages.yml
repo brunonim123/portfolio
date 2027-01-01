@@ -47,10 +47,12 @@ jobs:
           NODE
       - name: Check required portfolio sections
         run: |
-          grep -q 'id="facility"' index.html
-          grep -q 'id="departments"' index.html
+          grep -q 'id="home"' index.html
           grep -q 'id="projects"' index.html
-          grep -q 'id="archive"' index.html
+          grep -q 'id="certifications"' index.html
+          grep -q 'id="about"' index.html
+          grep -q 'id="socials"' index.html
+          grep -q 'class="hero-image"' index.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
