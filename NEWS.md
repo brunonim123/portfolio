@@ -1,5 +1,9 @@
 # Portfolio news
 
+## 01 JAN 2027 — V1.0.6
+- Give the “Personal portfolio · BRUNO AERO” hero eyebrow a substantially stronger, dedicated multi-layer shadow for clearer separation from the photograph.
+- Preserve the existing shadows on other hero text, image blur, layout and animations.
+
 ## 01 JAN 2027 — V1.0.5
 - Apply a stronger, consistent multi-layer drop shadow across all hero text: eyebrow, main heading, introduction and action links.
 - Keep the primary action's dark lettering legible with a separate restrained shadow treatment.
