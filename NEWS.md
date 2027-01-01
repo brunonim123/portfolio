@@ -1,3 +1,10 @@
+## 01 JAN 2027 — V1.0.8
+- Expand the website into a full portfolio with overview, detailed project descriptions, skills and technical toolkit, portfolio CV, learning pathways, project timeline, planned research-writing topics and guiding principles.
+- Add a print-friendly CV layout that can be saved as PDF, without inventing employment, qualifications, awards, testimonials or measured outcomes.
+- Add further navigation, content-card, timeline, hover and reveal motion while retaining responsive layouts and reduced-motion support.
+- Reduce the drop shadow specifically on the main “Bruno Moralewski” heading; preserve the existing shadow treatment on all other hero text.
+- Remove the LinkedIn profile link from public navigation.
+
 ## 01 JAN 2027 — V1.0.7
 - Expand the portfolio with dedicated technical-interest and project-development sections, adding context without implying qualifications or validated capabilities.
 - Add atmospheric background movement, a slow hero-image drift, animated section accents, card shimmer and hover motion, and staggered reveals.
