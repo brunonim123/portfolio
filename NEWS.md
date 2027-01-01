@@ -1,5 +1,10 @@
 # Portfolio news
 
+## 01 JAN 2027 — V1.0.5
+- Apply a stronger, consistent multi-layer drop shadow across all hero text: eyebrow, main heading, introduction and action links.
+- Keep the primary action's dark lettering legible with a separate restrained shadow treatment.
+- Preserve the photograph, its existing blur, the warm palette, layout and animations.
+
 ## 01 JAN 2027 — V1.0.4
 - Strengthen drop shadows on the hero eyebrow, main heading and introductory text with layered depth and contrast.
 - Add a restrained text shadow to hero action buttons.
