@@ -1,5 +1,10 @@
 # Portfolio news
 
+## 01 JAN 2027 — V1.0.4
+- Strengthen drop shadows on the hero eyebrow, main heading and introductory text with layered depth and contrast.
+- Add a restrained text shadow to hero action buttons.
+- Preserve the sunset photograph, existing image blur, layout and animations.
+
 ## 01 JAN 2027 — V1.0.3
 - Increase hero photograph blur from 0.7px to 6px for a clearly softer, more atmospheric opening.
 - Increase image scaling to prevent sharp edges from appearing at the frame boundaries.
