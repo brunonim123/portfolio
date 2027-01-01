@@ -1,3 +1,9 @@
+## 01 JAN 2027 — V1.0.7
+- Expand the portfolio with dedicated technical-interest and project-development sections, adding context without implying qualifications or validated capabilities.
+- Add atmospheric background movement, a slow hero-image drift, animated section accents, card shimmer and hover motion, and staggered reveals.
+- Add a scroll-progress indicator and active-section navigation feedback.
+- Preserve responsive layouts, the existing sunset hero photograph and the reduced-motion accessibility fallback.
+
 # Portfolio news
 
 ## 01 JAN 2027 — V1.0.6
