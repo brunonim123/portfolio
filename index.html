@@ -57,10 +57,11 @@
     .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .32) 0%, rgba(16, 11, 7, .18) 43%, rgba(16, 11, 7, .04) 100%), linear-gradient(0deg, rgba(16, 11, 7, .22), transparent 58%); }
     .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; image-rendering: auto; filter: saturate(1.06) contrast(1.035) blur(6px); transform: scale(1.09); will-change: filter, transform; }
     .hero .wrap { position: relative; z-index: 2; }
-    .hero .eyebrow { color: #ffe0a6; text-shadow: 0 2px 5px rgba(0,0,0,.9), 0 5px 18px rgba(0,0,0,.82); }
-    .hero h1 { text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 6px 16px rgba(0,0,0,.82), 0 14px 34px rgba(0,0,0,.65); }
-    .hero p { color: #fff1dc; text-shadow: 0 1px 3px rgba(0,0,0,.98), 0 4px 12px rgba(0,0,0,.88), 0 9px 24px rgba(0,0,0,.68); }
-    .hero .button { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+    .hero .wrap { text-shadow: 0 2px 3px rgba(0,0,0,1), 0 5px 10px rgba(0,0,0,.98), 0 10px 22px rgba(0,0,0,.9), 0 18px 38px rgba(0,0,0,.72); }
+    .hero .eyebrow { color: #ffe0a6; }
+    .hero p { color: #fff1dc; }
+    .hero .button { text-shadow: 0 2px 4px rgba(0,0,0,.75), 0 5px 12px rgba(0,0,0,.55); }
+    .hero .button.primary { text-shadow: 0 1px 2px rgba(255,255,255,.22), 0 2px 5px rgba(0,0,0,.35); }
     .eyebrow, .kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
     h1 { max-width: 800px; margin: 17px 0 16px; font-size: clamp(42px, 8vw, 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 680; }
     .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
@@ -288,8 +289,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">PORTFOLIO VERSION 1.0.4 · UPDATED 01 JAN 2027 · 03:45 GMT+0</span>
-      <span>NEWS 004 · 01 JAN 2027 — Strengthened the hero typography with layered drop shadows for clearer separation from the blurred sunset photograph.</span>
+      <span class="update">PORTFOLIO VERSION 1.0.5 · UPDATED 01 JAN 2027 · 03:46 GMT+0</span>
+      <span>NEWS 005 · 01 JAN 2027 — Applied a stronger, consistent layered drop shadow to all hero text, including the eyebrow, name, introduction and action links.</span>
     </div>
   </footer>
 
