@@ -1,5 +1,10 @@
 # Portfolio news
 
+## 01 JAN 2027 — V1.0.2
+- Refine the opening hero photograph with a restrained 0.7px blur, slightly adjusted contrast and saturation, and a small scale increase to soften visible compression artefacts.
+- Preserve the original photograph, composition, warm colour palette and animated hero layout.
+
+
 ## 01 JAN 2027 — V1.0.1
 - Restore the animated personal portfolio design.
 - Use the user's sunset photograph as the full-screen hero image.
