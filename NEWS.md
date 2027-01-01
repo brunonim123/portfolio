@@ -1,5 +1,11 @@
 # Portfolio news
 
+## 01 JAN 2027 — V1.0.3
+- Increase hero photograph blur from 0.7px to 6px for a clearly softer, more atmospheric opening.
+- Increase image scaling to prevent sharp edges from appearing at the frame boundaries.
+- Preserve the original photograph, colours, layout and animations.
+
+
 ## 01 JAN 2027 — V1.0.2
 - Refine the opening hero photograph with a restrained 0.7px blur, slightly adjusted contrast and saturation, and a small scale increase to soften visible compression artefacts.
 - Preserve the original photograph, composition, warm colour palette and animated hero layout.

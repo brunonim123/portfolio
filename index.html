@@ -55,7 +55,7 @@
     nav a:hover { color: var(--text); }
     .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: transparent; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .32) 0%, rgba(16, 11, 7, .18) 43%, rgba(16, 11, 7, .04) 100%), linear-gradient(0deg, rgba(16, 11, 7, .22), transparent 58%); }
-    .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; image-rendering: auto; filter: saturate(1.06) contrast(1.035) blur(.7px); transform: scale(1.025); will-change: filter, transform; }
+    .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; image-rendering: auto; filter: saturate(1.06) contrast(1.035) blur(6px); transform: scale(1.09); will-change: filter, transform; }
     .hero .wrap { position: relative; z-index: 2; }
     .hero .eyebrow { color: #ffe0a6; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
     .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
@@ -287,8 +287,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">PORTFOLIO VERSION 1.0.2 · UPDATED 01 JAN 2027 · 03:36 GMT+0</span>
-      <span>NEWS 002 · 01 JAN 2027 — Refined the hero photograph rendering with subtle softness and adjusted scaling to make compression and pixelation less distracting.</span>
+      <span class="update">PORTFOLIO VERSION 1.0.3 · UPDATED 01 JAN 2027 · 03:37 GMT+0</span>
+      <span>NEWS 003 · 01 JAN 2027 — Increased the hero photograph blur substantially to create a deliberately soft, atmospheric opening image.</span>
     </div>
   </footer>
 
